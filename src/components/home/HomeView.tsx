@@ -255,12 +255,13 @@ export default function HomeView({
       {/* Chap panel (desktop). Mobilda `contents`: sarlavha tepada yopishqoq/qotirilgan, ro'yxat oddiy sahifa oqimida */}
       <aside className="contents lg:absolute lg:inset-y-0 lg:left-0 lg:z-[1100] lg:flex lg:w-[420px] lg:flex-col lg:border-r lg:border-line lg:bg-background">
         {/* 1-qator: logo + til. Sticky emas (mobil Ro'yxatda scroll bilan ketadi), mobil Xarita rejimida yashirin */}
-        <div className={`flex items-center justify-between gap-2 px-3 pt-3 pb-2 ${isMap ? "max-lg:hidden" : ""}`}>
+        <div className={`flex items-center justify-between gap-2 px-4 pt-2 lg:px-3 lg:pt-3 lg:pb-2 ${isMap ? "max-lg:hidden" : ""}`}>
           <Logo lang={lang} />
           <LangSwitcher lang={lang} label={dict.langSwitch} />
         </div>
         <div className={`z-[1100] bg-background max-lg:inset-x-0 max-lg:top-[env(safe-area-inset-top)] ${isMap ? "max-lg:fixed" : "max-lg:sticky"} lg:static`}>
-          <div className="flex p-3">
+          {/* Mobil: chetlar px-4 (chiplar va ro'yxat bilan bir chiziqda); Xarita rejimida logo qatori yo'q — tepada ko'proq joy */}
+          <div className={`flex px-4 pb-2 lg:p-3 ${isMap ? "pt-3" : "pt-1"}`}>
             <SearchBar value={query} onChange={setQuery} placeholder={dict.searchPlaceholder} label={dict.searchLabel} />
           </div>
           {chips}

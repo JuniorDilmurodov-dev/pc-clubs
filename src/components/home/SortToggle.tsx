@@ -20,7 +20,7 @@ export default function SortToggle({
     { key: "price", label: dict.sortPrice },
   ];
   return (
-    <div role="group" aria-label={dict.sortLabel} className="flex shrink-0 rounded-lg border border-line bg-surface p-0.5 text-sm font-semibold">
+    <div role="group" aria-label={dict.sortLabel} className="my-1 flex shrink-0 rounded-lg border border-line bg-surface p-0.5 text-xs font-semibold lg:my-0 lg:text-sm">
       {opts.map((o) => {
         const needsLocation = o.key === "near" && !nearAvailable;
         const busy = needsLocation && locating;
@@ -33,7 +33,8 @@ export default function SortToggle({
             disabled={busy}
             title={needsLocation ? dict.sortNearDisabled : undefined}
             onClick={() => (needsLocation ? onRequestNear() : onChange(o.key))}
-            className={`min-h-11 rounded-md px-3 ${
+            // Mobilda ixcham (h-8), bosish maydoni ::before bilan ≥44px
+            className={`relative min-h-8 rounded-md px-2.5 before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] lg:min-h-11 lg:px-3 lg:before:hidden ${
               value === o.key ? "bg-accent text-accent-ink" : "text-muted"
             } disabled:cursor-wait disabled:opacity-60`}
           >
