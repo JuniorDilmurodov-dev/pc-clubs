@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PC Club Finder
 
-## Getting Started
+Toshkentdagi gamerlar uchun PC club'larni bir joyda topish web-app'i: kompyuter specs, narxlar, joylashuv va yo'nalish.
 
-First, run the development server:
+🔗 Sayt: https://pc.juniordilmurodov.uz
+
+## Imkoniyatlar
+
+- Xarita va ro'yxat ko'rinishi (mobil-first, ro'yxatdan o'tish yo'q)
+- Filtrlar: 24/7, 240Hz+, 500Hz+, Tungi paket, PS5, CS2 top
+- Saralash: eng yaqin (geolokatsiya) yoki eng arzon
+- Club sahifasi: zonalar, specs, narxlar jadvali, aloqa, Yandex/Google yo'nalish
+- Taxminiy yetib borish vaqti (piyoda / mashinada)
+- Ikki til: o'zbek (`/uz`) va rus (`/ru`)
+- PWA: telefonga o'rnatish mumkin
+
+## Texnologiyalar
+
+- [Next.js 16](https://nextjs.org) (App Router, TypeScript)
+- Tailwind CSS 4
+- Leaflet / react-leaflet (xarita)
+- Vitest (testlar)
+- Vercel (deploy)
+
+## Ishga tushirish
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[http://localhost:3000](http://localhost:3000) ni oching.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Buyruqlar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Buyruq | Vazifasi |
+| --- | --- |
+| `npm run dev` | Dev server |
+| `npm run build` | Production build |
+| `npm start` | Build'ni ishga tushirish |
+| `npm test` | Testlar (vitest) |
+| `npm run lint` | ESLint |
+| `npm run icons` | PWA ikonkalari va favicon'ni `public/brand/logo-source.png` dan qayta yaratish |
 
-## Learn More
+## Muhit o'zgaruvchilari
 
-To learn more about Next.js, take a look at the following resources:
+| O'zgaruvchi | Default | Tavsif |
+| --- | --- | --- |
+| `NEXT_PUBLIC_ALLOW_INDEX` | `false` | `true` bo'lsa qidiruv tizimlari saytni indekslaydi |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Loyiha tuzilishi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/[lang]/          sahifalar (bosh sahifa, club/[id])
+  components/          UI komponentlar (home/, club/)
+  data/clubs.ts        club'lar ma'lumoti (seed)
+  types/club.ts        tiplar: Brand → Branch → Zone → Price
+  lib/data.ts          data-access qatlami (ma'lumot faqat shu orqali olinadi)
+  lib/                 filtrlar, saralash, formatlash yordamchilari
+  i18n/dictionaries/   uz.json, ru.json — barcha matnlar
+  proxy.ts             til bo'yicha yo'naltirish
+public/clubs/          club rasmlari
+```
 
-## Deploy on Vercel
+## Ma'lumot
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Hozircha club'lar `src/data/clubs.ts` faylida saqlanadi; keyinroq Supabase'ga ko'chiriladi (faqat `src/lib/data.ts` o'zgaradi). Faqat haqiqiy ma'lumot kiritiladi, noma'lum maydonlar bo'sh qoladi.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Club ma'lumoti noto'g'rimi yoki o'z club'ingizni qo'shmoqchimisiz? Telegram: [@junior_dilmurodov](https://t.me/junior_dilmurodov)
