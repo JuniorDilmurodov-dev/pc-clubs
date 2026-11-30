@@ -18,14 +18,27 @@ export default function ClubHero({
   return (
     <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface sm:rounded-b-3xl">
       {image ? (
-        <Image
-          src={image}
-          alt={alt}
-          fill
-          priority
-          sizes="(min-width: 672px) 672px, 100vw"
-          className="object-cover"
-        />
+        <>
+          {/* Fon: shu rasmning kichik, xiralashtirilgan nusxasi — rasm 16:9 bo'lmasa bo'sh joyni to'ldiradi. */}
+          <Image
+            src={image}
+            alt=""
+            aria-hidden
+            fill
+            sizes="64px"
+            className="scale-125 object-cover opacity-60 blur-2xl"
+          />
+          {/* Asosiy rasm cho'zilmaydi va kesilmaydi (logotip o'tkir qoladi). */}
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            priority
+            quality={90}
+            sizes="(min-width: 672px) 672px, 100vw"
+            className="object-contain"
+          />
+        </>
       ) : (
         <Placeholder text={dict.imagePlaceholder} />
       )}
