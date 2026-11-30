@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "PC Club Finder — Ташкент",
+    "title": "Компьютерные клубы Ташкента — цены и адреса | PCGO",
     "description": "Поиск компьютерных клубов в Ташкенте: характеристики, цены и расположение в одном месте."
   },
   "common": {
-    "appName": "PC Club Finder",
+    "appName": "PCGO",
     "city": "Ташкент",
     "language": "Язык",
     "currency": "сум",
@@ -140,7 +140,7 @@
     "directions": "Маршрут",
     "feedback": "Неверная информация? Напишите нам",
     "verifiedBy": "Подтверждено владельцем клуба",
-    "metaTitle": "{name} — компьютерный клуб, {place} | цены и характеристики",
+    "metaTitle": "{name} — компьютерный клуб, {place} | PCGO",
     "metaDescBase": "{name} — компьютерный клуб в Ташкенте, {place}.",
     "metaDescPrice": "Цены от {price} сум в час.",
     "metaDescZones": "Зоны: {zones}.",

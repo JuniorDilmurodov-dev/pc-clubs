@@ -1,4 +1,4 @@
-# PC Club Finder
+# PCGO
 
 Toshkentdagi gamerlar uchun PC club'larni bir joyda topish web-app'i: kompyuter specs, narxlar, joylashuv va yo'nalish.
 

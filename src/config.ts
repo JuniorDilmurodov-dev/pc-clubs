@@ -20,3 +20,6 @@ export const FEEDBACK_TELEGRAM = "https://t.me/junior_dilmurodov";
 
 /** Asosiy qorong'i fon — globals.css dagi `--background` bilan bir xil (manifest, theme-color). Test tekshiradi. */
 export const THEME_BG = "#0b0d12";
+
+/** Brend nomi (tarjima qilinmaydi): logotip alt matni va h.k. */
+export const BRAND_NAME = "PCGO";

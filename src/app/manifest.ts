@@ -3,8 +3,8 @@ import { THEME_BG } from "@/config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "PC Club Finder",
-    short_name: "PC Club",
+    name: "PCGO",
+    short_name: "PCGO",
     // Til tanlash proxy'da (Accept-Language)
     start_url: "/",
     scope: "/",

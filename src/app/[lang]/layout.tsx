@@ -35,7 +35,7 @@ export async function generateMetadata({
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    appleWebApp: { capable: true, title: "PC Club", statusBarStyle: "black-translucent" },
+    appleWebApp: { capable: true, title: "PCGO", statusBarStyle: "black-translucent" },
     robots: ALLOW_INDEX ? { index: true, follow: true } : { index: false, follow: false },
   };
 }

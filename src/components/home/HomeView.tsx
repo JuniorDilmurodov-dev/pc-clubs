@@ -14,6 +14,7 @@ import type { Locale } from "@/i18n/config";
 import BranchList from "./BranchList";
 import ClubCard from "./ClubCard";
 import FilterChips from "./FilterChips";
+import Logo from "@/components/Logo";
 import LangSwitcher from "./LangSwitcher";
 import SearchBar from "./SearchBar";
 import SortToggle from "./SortToggle";
@@ -213,12 +214,6 @@ export default function HomeView({
       selectedId={selectedId} onClear={canClear ? clearFilters : undefined}
     />
   );
-  const searchRow = (
-    <div className="flex gap-2">
-      <SearchBar value={query} onChange={setQuery} placeholder={dict.searchPlaceholder} label={dict.searchLabel} />
-      <LangSwitcher lang={lang} label={dict.langSwitch} />
-    </div>
-  );
   const selectedBranch = isMap && selectedId ? list.find((b) => b.id === selectedId) : undefined;
   const iconCls = "size-5";
 
@@ -259,8 +254,15 @@ export default function HomeView({
 
       {/* Chap panel (desktop). Mobilda `contents`: sarlavha tepada yopishqoq/qotirilgan, ro'yxat oddiy sahifa oqimida */}
       <aside className="contents lg:absolute lg:inset-y-0 lg:left-0 lg:z-[1100] lg:flex lg:w-[420px] lg:flex-col lg:border-r lg:border-line lg:bg-background">
+        {/* 1-qator: logo + til. Sticky emas (mobil Ro'yxatda scroll bilan ketadi), mobil Xarita rejimida yashirin */}
+        <div className={`flex items-center justify-between gap-2 px-3 pt-3 pb-2 ${isMap ? "max-lg:hidden" : ""}`}>
+          <Logo lang={lang} />
+          <LangSwitcher lang={lang} label={dict.langSwitch} />
+        </div>
         <div className={`z-[1100] bg-background max-lg:inset-x-0 max-lg:top-[env(safe-area-inset-top)] ${isMap ? "max-lg:fixed" : "max-lg:sticky"} lg:static`}>
-          <div className="p-3">{searchRow}</div>
+          <div className="flex p-3">
+            <SearchBar value={query} onChange={setQuery} placeholder={dict.searchPlaceholder} label={dict.searchLabel} />
+          </div>
           {chips}
           {listHeader}
         </div>
