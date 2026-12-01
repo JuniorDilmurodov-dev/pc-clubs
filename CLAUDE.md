@@ -56,7 +56,7 @@ Gamerlar PC club'larni (specs, narx, joylashuv) bir joyda topadi.
 - `src/i18n/dictionaries/{uz,ru}.json`, `src/proxy.ts`.
 
 **Deploy**
-- Sayt Vercel'da: https://pc.juniordilmurodov.uz, `main`'dan avtomatik deploy. Repo: github.com/JuniorDilmurodov-dev/pc-clubs.
+- Sayt Vercel'da: https://pcgo.uz (asosiy: `www.pcgo.uz`; `pcgo.uz` va eski `pc.juniordilmurodov.uz` → 308 bilan `www.pcgo.uz` ga), `main`'dan avtomatik deploy. Repo: github.com/JuniorDilmurodov-dev/pc-clubs.
 
 **Keyingi qadam**
 - Xarita tile'lari: CARTO Dark Matter API key talab qiladi; hozir OSM + CSS filtr (vaqtincha). Key olib `MAP_TILES` ni almashtirish.

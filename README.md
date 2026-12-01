@@ -2,7 +2,7 @@
 
 Toshkentdagi gamerlar uchun PC club'larni bir joyda topish web-app'i: kompyuter specs, narxlar, joylashuv va yo'nalish.
 
-🔗 Sayt: https://pc.juniordilmurodov.uz
+🔗 Sayt: https://pcgo.uz
 
 ## Imkoniyatlar
 
