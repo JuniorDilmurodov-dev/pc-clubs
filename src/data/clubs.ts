@@ -18,6 +18,21 @@ export const brands: Brand[] = [
   { id: "octazone", name: "OctaZone", phone: "+998555202202", telegram: "https://t.me/octazonetashkent", instagram: "https://www.instagram.com/octazone.tashkent/" },
   { id: "cyberfront", name: "Cyber Front Gaming", phone: "+998200179449", telegram: "", instagram: "" },
   { id: "xcore", name: "XCORE", phone: "+998888870070", telegram: "https://t.me/Xcore_cyberarena2", instagram: "" },
+  // 2026-12-01: aloqa ma'lumotlari brend darajasida noma'lum — filial darajasida (bor bo'lsa) kiritilgan.
+  { id: "blvck", name: "Blvck Gaming", phone: "", telegram: "", instagram: "" },
+  { id: "invis", name: "INVIS", phone: "", telegram: "", instagram: "" },
+  { id: "zeno", name: "Zeno Gaming", phone: "", telegram: "", instagram: "" },
+  { id: "blizz", name: "Blizz Gaming", phone: "", telegram: "", instagram: "" },
+  { id: "dunks", name: "Dunks Gaming", phone: "", telegram: "", instagram: "" },
+  { id: "texnoplov", name: "Texnoplov Gaming", phone: "", telegram: "", instagram: "" },
+  { id: "orden", name: "Orden", phone: "", telegram: "", instagram: "" },
+  { id: "quick", name: "Quick Cyber Arena", phone: "", telegram: "", instagram: "" },
+  { id: "ducky", name: "Ducky Gaming Club", phone: "", telegram: "", instagram: "" },
+  { id: "gamer", name: "Gamer Cybersport", phone: "", telegram: "", instagram: "" },
+  { id: "tokyo", name: "Tokyo.PC", phone: "", telegram: "", instagram: "" },
+  { id: "bushido", name: "Bushido Gaming", phone: "", telegram: "", instagram: "" },
+  { id: "dopa", name: "DOPA Gaming", phone: "", telegram: "", instagram: "" },
+  { id: "sodda", name: "Sodda Gaming", phone: "", telegram: "", instagram: "" },
 ];
 
 const c1Branches: Branch[] = [
@@ -117,6 +132,8 @@ const c1Prices: Price[] = [
 
 const D = {
   chilonzor: { uz: "Chilonzor", ru: "Чиланзарский" },
+  mirobod: { uz: "Mirobod", ru: "Мирабадский" },
+  shayxontohur: { uz: "Shayxontohur", ru: "Шайхантахурский" },
   uchtepa: { uz: "Uchtepa", ru: "Учтепинский" },
   yashnobod: { uz: "Yashnobod", ru: "Яшнабадский" },
   yunusobod: { uz: "Yunusobod", ru: "Юнусабадский" },
@@ -434,6 +451,327 @@ const defs: BranchDef[] = [
         prices: [["1h", 1, 45000], ["1h-day", 1, 40000, "09:00–17:00"], ["3h", 3, 110000], ["5h", 5, 150000], ["daypack", 8, 180000, "09:00–17:00"], ["night", 9, 180000, "00:00–09:00"]] },
       { name: "Stream Zone",
         prices: [["1h", 1, 50000], ["1h-day", 1, 50000, "09:00–17:00"], ["3h", 3, 130000], ["5h", 5, 180000], ["daypack", 8, 200000, "09:00–17:00"], ["night", 9, 200000, "00:00–09:00"]] },
+    ],
+  },
+
+  // ===========================================================================
+  // 2026-12-01: 14 ta yangi brend (17 filial). Manba: Instagram/Yandex/saytlar (ochiq manbalar), hammasi verified: false.
+  // Noma'lum CPU/GPU/Hz/tuman/PC soni bo'sh. RAM uchun maydon yo'q — kiritilmagan.
+  // ===========================================================================
+
+  // ---- Blvck Gaming (narx ~18 hafta, periferiya ~39 hafta oldin; "1h-day" — ertalabki chegirma 09:00–16:00) ----
+  {
+    id: "blvck-main", brandId: "blvck", name: "", district: NO_DISTRICT,
+    address: { uz: "Niyozbek yo'li 3-tor ko'chasi, 6A", ru: "3-й проезд Ниёзбек йули, 6А" },
+    lat: 41.322983, lng: 69.285504, yandexUrl: "https://yandex.uz/maps/org/blvck_gaming/38699186072/",
+    payments: ["cash", "card"], updatedAt: "2026-12-01",
+    zones: [
+      { name: "Middle", cpu: "Intel Core i5-14400F", gpu: "RTX 5060", monitors: "Asus TUF 280Hz", maxHz: 280,
+        keyboard: "Rapoo PRO-87", mouse: "VGN", headset: "MCHOSE 9X",
+        prices: [["1h", 1, 15000], ["3h", 3, 35000], ["5h", 5, 55000], ["night", 9, 95000, "00:00–09:00"]] },
+      { name: "Pro", cpu: "AMD Ryzen 7 9800X3D", gpu: "RTX 5070 Ti", monitors: "Alienware 500Hz", maxHz: 500,
+        keyboard: "Logitech G Pro Lightspeed", mouse: "Logitech Superlight 2 Dex", headset: "Logitech Pro X",
+        prices: [["1h", 1, 35000], ["1h-day", 1, 25000, "09:00–16:00"], ["3h", 3, 80000], ["5h", 5, 120000], ["night", 9, 170000, "00:00–09:00"]] },
+      { name: "Ultra", cpu: "AMD Ryzen 7 9850X3D", gpu: "RTX 5080", monitors: "BenQ Zowie 600Hz", maxHz: 600,
+        keyboard: "Logitech G Pro Lightspeed", mouse: "Logitech G Pro 2 Superstrike", headset: "Logitech G Pro 2 Wireless",
+        prices: [["1h", 1, 50000], ["1h-day", 1, 40000, "09:00–16:00"], ["3h", 3, 120000], ["5h", 5, 200000], ["night", 9, 280000, "00:00–09:00"]] },
+    ],
+  },
+
+  // ---- INVIS (3 filial; tungi paket 23:00–08:00; narxlar eski: Seoul Mun ~79, Oybek ~49, Minor ~40 hafta) ----
+  {
+    // Specs — invis.uz (DDR5 32GB). Stream narxi yo'q. "daypack" — kunduzgi 3 soatlik paket (08:00–13:00 da olinadi, 16:00 gacha).
+    id: "invis-seoul-mun", brandId: "invis", name: "Seoul Mun", district: D.chilonzor,
+    address: { uz: "Seul ko'chasi, D30", ru: "ул. Сеульская, D30" },
+    lat: 41.298687, lng: 69.244415, yandexUrl: "https://yandex.uz/maps/org/invis/127480226087/",
+    phone: "+998909771400", hasBar: true, updatedAt: "2026-12-01",
+    zones: [
+      { name: "Standart", cpu: "Intel Core i5-13400F", gpu: "RTX 4060 Ti", monitors: "360Hz", maxHz: 360,
+        prices: [["1h", 1, 24000], ["3h", 3, 55000], ["5h", 5, 90000], ["daypack", 3, 48000, "08:00–16:00"], ["night", 9, 110000, "23:00–08:00"]] },
+      { name: "Top", cpu: "Intel Core i5-13400F", gpu: "RTX 4060 Ti", monitors: "360Hz", maxHz: 360,
+        prices: [["1h", 1, 26000], ["3h", 3, 60000], ["5h", 5, 95000], ["daypack", 3, 52000, "08:00–16:00"], ["night", 9, 115000, "23:00–08:00"]] },
+      { name: "Pro", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5070", monitors: "540Hz", maxHz: 540,
+        prices: [["1h", 1, 45000], ["3h", 3, 110000], ["5h", 5, 160000], ["night", 9, 160000, "23:00–08:00"]] },
+      { name: "Stream", cpu: "AMD Ryzen 7 9800X3D", gpu: "RTX 5080", monitors: "360Hz", maxHz: 360 },
+      { name: "Octa", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5070", monitors: "360Hz", maxHz: 360,
+        prices: [["1h", 1, 39000], ["3h", 3, 100000], ["5h", 5, 150000], ["night", 9, 160000, "23:00–08:00"]] },
+      { name: "Quad", cpu: "Intel Core i7-14700F", gpu: "RTX 4070", monitors: "360Hz", maxHz: 360,
+        prices: [["1h", 1, 30000], ["3h", 3, 80000], ["5h", 5, 115000], ["night", 9, 150000, "23:00–08:00"]] },
+      { name: "Duo", cpu: "Intel Core i7-14700F", gpu: "RTX 5070", monitors: "360Hz", maxHz: 360,
+        prices: [["1h", 1, 39000], ["3h", 3, 100000], ["5h", 5, 150000], ["night", 9, 160000, "23:00–08:00"]] },
+      ps("PS Standart", [["1h", 1, 60000], ["3h", 3, 150000]]),
+      ps("PS VIP", [["1h", 1, 120000], ["3h", 3, 300000]]),
+    ],
+  },
+  {
+    // Monitor Hz yo'q. Uy raqami: Yandex 31, invis.uz 29/2. Solo va Duo specs yo'q.
+    id: "invis-minor", brandId: "invis", name: "Minor", district: NO_DISTRICT,
+    address: { uz: "Niyozbek yo'li, 31", ru: "ул. Ниёзбек йули, 31" },
+    lat: 41.324852, lng: 69.290417, yandexUrl: "https://yandex.uz/maps/org/invis/142698347887/",
+    phone: "+998900431400", payments: ["cash", "card"], hasBar: true, updatedAt: "2026-12-01",
+    zones: [
+      { name: "Umumiy zal", cpu: "Intel Core i5-13400F", gpu: "RTX 4060",
+        prices: [["1h", 1, 20000], ["3h", 3, 55000], ["5h", 5, 80000], ["night", 9, 100000, "23:00–08:00"]] },
+      { name: "Top zal", cpu: "Intel Core i5-13400F", gpu: "RTX 4060 Ti",
+        prices: [["1h", 1, 23000], ["3h", 3, 60000], ["5h", 5, 90000], ["night", 9, 110000, "23:00–08:00"]] },
+      { name: "Pro zal", cpu: "Intel Core i5-13400F", gpu: "RTX 4060 Ti",
+        prices: [["1h", 1, 45000], ["3h", 3, 125000], ["5h", 5, 160000], ["night", 9, 180000, "23:00–08:00"]] },
+      { name: "Solo",
+        prices: [["1h", 1, 60000], ["3h", 3, 150000], ["night", 9, 300000, "23:00–08:00"]] },
+      { name: "Duo zal",
+        prices: [["1h", 1, 45000], ["3h", 3, 125000], ["5h", 5, 160000], ["night", 9, 180000, "23:00–08:00"]] },
+      ps("PlayStation", [["1h", 1, 50000], ["3h", 3, 120000]]),
+    ],
+  },
+  {
+    // Monitor Hz yo'q. Uy raqami: Yandex 32/1, invis.uz va Instagram 32A.
+    id: "invis-oybek", brandId: "invis", name: "Oybek", district: D.mirobod,
+    address: { uz: "Fidokor ko'chasi, 32/1", ru: "ул. Фидокор, 32/1" },
+    lat: 41.295157, lng: 69.273394, yandexUrl: "https://yandex.uz/maps/org/invictus/133937736497/",
+    phone: "+998900171400", payments: ["cash", "card"], updatedAt: "2026-12-01",
+    zones: [
+      { name: "Umumiy zal", cpu: "Intel Core i5-13400F", gpu: "RTX 3060", headset: "HyperX Cloud 3",
+        prices: [["1h", 1, 19000], ["3h", 3, 50000], ["5h", 5, 80000], ["night", 9, 100000, "23:00–08:00"]] },
+      { name: "VIP zal", cpu: "Intel Core i5-13400F", gpu: "RTX 4060",
+        prices: [["1h", 1, 28000], ["3h", 3, 75000], ["5h", 5, 110000], ["night", 9, 140000, "23:00–08:00"]] },
+    ],
+  },
+
+  // ---- Zeno Gaming (specs — Instagram video; narx yo'q) ----
+  {
+    id: "zeno-main", brandId: "zeno", name: "", district: D.chilonzor,
+    address: { uz: "Chilonzor massivi, E-kvartal, 3/1", ru: "массив Чиланзар, квартал Е, 3/1" },
+    lat: 41.289995, lng: 69.225236, yandexUrl: "https://yandex.uz/maps/org/zeno_gaming/140373448854/",
+    updatedAt: "2026-12-01",
+    zones: [
+      { name: "VIP", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5060 Ti", monitors: "HKC G25H5 Pro 24.5\" 400Hz", maxHz: 400,
+        keyboard: "GravaStar Mercury V75", mouse: "Logitech G Pro X Superlight 2", headset: "Logitech G Pro X 2" },
+      { name: "Top", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5060 Ti", monitors: "HKC G25H5 Pro 24.5\" 400Hz", maxHz: 400,
+        keyboard: "GravaStar Mercury V75", mouse: "Logitech G Pro X Superlight 2", headset: "Logitech G Pro X" },
+    ],
+  },
+
+  // ---- Blizz Gaming (narx — Yandex, club vakili 2026-09-17; tuman ziddiyatli — bo'sh; jami 105 PC) ----
+  {
+    // "Kabina" va "PRO X3D" — vaqtincha nomlar (manbada nom yo'q). Kabina: 4 ta kabina × 10 joy.
+    id: "blizz-main", brandId: "blizz", name: "", district: NO_DISTRICT,
+    address: { uz: "Olmazor mavzesi, 15/3", ru: "массив Алмазар, 15/3" },
+    lat: 41.306911, lng: 69.245942, yandexUrl: "https://yandex.uz/maps/org/blizz_gaming/4154458451/",
+    payments: ["cash", "card"], updatedAt: "2026-12-01",
+    zones: [
+      { name: "Kabina", pcCount: 40, monitors: "AOC 27\" 240Hz (curved)", maxHz: 240,
+        prices: [["1h", 1, 13000]] },
+      { name: "Main", gpu: "RTX 5060", monitors: "MSI 27\" 300Hz", maxHz: 300, mouse: "AttackShark", headset: "Moradi",
+        prices: [["1h", 1, 14000]] },
+      { name: "VIP", gpu: "RTX 5060 Ti", monitors: "Asus ROG 27\" 380Hz", maxHz: 380, mouse: "Logitech G Pro X Superlight", headset: "Logitech G Pro X",
+        prices: [["1h", 1, 17000]] },
+      { name: "PRO", cpu: "Intel Core i7-14700K", gpu: "RTX 5070", monitors: "Alienware 24.5\" 500Hz", maxHz: 500,
+        mouse: "Logitech G Pro X Superlight", headset: "Logitech G Pro X",
+        prices: [["1h", 1, 20000]] },
+      { name: "PRO X3D", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5070", monitors: "Alienware 24.5\" 500Hz", maxHz: 500,
+        keyboard: "GravaStar Mercury", mouse: "Logitech G Pro X Superlight 2", headset: "Logitech G Pro X",
+        prices: [["1h", 1, 22000]] },
+    ],
+  },
+
+  // ---- Dunks Gaming (narx ~31 hafta; "1h-day" 09:00–18:00; tungi 23:00–08:00; jami 48 PC) ----
+  {
+    id: "dunks-main", brandId: "dunks", name: "", district: D.shayxontohur,
+    address: { uz: "Bunyodkor shoh ko'chasi, 8B", ru: "пр-т Бунёдкор, 8Б" },
+    lat: 41.304411, lng: 69.234659, yandexUrl: "https://yandex.uz/maps/org/dunks_gaming/231573338573/",
+    payments: ["cash", "card"], updatedAt: "2026-12-01",
+    zones: [
+      { name: "Main", cpu: "Intel Core i5-12400F", gpu: "RTX 5060", monitors: "300Hz", maxHz: 300,
+        prices: [["1h", 1, 15000], ["1h-day", 1, 10000, "09:00–18:00"], ["3h", 3, 35000], ["5h", 5, 60000], ["night", 9, 80000, "23:00–08:00"]] },
+      { name: "VIP", cpu: "Intel Core i5-13400F", gpu: "RTX 5060 Ti", monitors: "Asus TUF Gaming 310Hz", maxHz: 310,
+        prices: [["1h", 1, 20000], ["1h-day", 1, 15000, "09:00–18:00"], ["3h", 3, 50000], ["5h", 5, 80000], ["night", 9, 100000, "23:00–08:00"]] },
+      ps("PS", [["1h", 1, 50000]]),
+    ],
+  },
+
+  // ---- Texnoplov Gaming (narx — Yandex, club vakili 2026-09-28 + Instagram; tungi 00:00–06:00) ----
+  {
+    id: "texnoplov-main", brandId: "texnoplov", name: "", district: NO_DISTRICT,
+    address: { uz: "Taras Shevchenko ko'chasi, 38", ru: "ул. Тараса Шевченко, 38" },
+    lat: 41.297027, lng: 69.280482, yandexUrl: "https://yandex.uz/maps/org/texnoplov_gaming/152293734112/",
+    payments: ["card"], updatedAt: "2026-12-01",
+    zones: [
+      { name: "Open Space", cpu: "AMD Ryzen 5 7500F", gpu: "RTX 5060", monitors: "Alienware 300Hz", maxHz: 300,
+        keyboard: "AULA F75 Pro", mouse: "Rapoo VT7 MAX", headset: "HyperX Cloud Stinger 2 Core",
+        prices: [["1h", 1, 25000], ["3h", 3, 55000], ["5h", 5, 90000], ["night", 6, 100000, "00:00–06:00"]] },
+      { name: "Proton", cpu: "AMD Ryzen 5 7500F", gpu: "RTX 5060 Ti", monitors: "Alienware 300Hz", maxHz: 300,
+        keyboard: "MCHOSE Mix87 Magnetic", mouse: "Logitech G Pro X Superlight 2", headset: "MCHOSE V9 Pro",
+        prices: [["1h", 1, 40000], ["3h", 3, 85000], ["5h", 5, 150000], ["night", 6, 160000, "00:00–06:00"]] },
+      { name: "Neutron", cpu: "AMD Ryzen 5 7500F", gpu: "RTX 5060 Ti", monitors: "Alienware 300Hz", maxHz: 300,
+        keyboard: "MCHOSE Mix87 Magnetic", mouse: "Logitech G Pro X Superlight 2", headset: "MCHOSE V9 Pro",
+        prices: [["1h", 1, 40000], ["3h", 3, 85000], ["5h", 5, 150000], ["night", 6, 160000, "00:00–06:00"]] },
+      { name: "Solo", cpu: "AMD Ryzen 5 7500F", gpu: "RTX 5060 Ti", monitors: "Alienware 300Hz", maxHz: 300,
+        keyboard: "MCHOSE Mix87 Magnetic", mouse: "Logitech G Pro X Superlight 2", headset: "MCHOSE V9 Pro",
+        prices: [["1h", 1, 45000], ["3h", 3, 95000], ["5h", 5, 175000], ["night", 6, 190000, "00:00–06:00"]] },
+      { name: "Atom", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5070", monitors: "Alienware 500Hz", maxHz: 500,
+        keyboard: "MCHOSE Mix87 Magnetic", mouse: "Logitech G Pro X2 Superstrike", headset: "Logitech G Pro X2 Lightspeed",
+        prices: [["1h", 1, 50000], ["3h", 3, 115000], ["5h", 5, 200000], ["night", 6, 220000, "00:00–06:00"]] },
+    ],
+  },
+
+  // ---- Orden (CPU modeli noma'lum — "Ryzen 7"; narx ~62 hafta; Instagram handle noma'lum) ----
+  {
+    id: "orden-main", brandId: "orden", name: "", district: NO_DISTRICT,
+    address: { uz: "Istiqbol ko'chasi, 43", ru: "ул. Истикбол, 43" },
+    lat: 41.301979, lng: 69.289654, yandexUrl: "https://yandex.uz/maps/org/orden/183288714288/",
+    payments: ["cash", "card"], hasBar: true, updatedAt: "2026-12-01",
+    zones: [
+      { name: "Asosiy", cpu: "AMD Ryzen 7", gpu: "RTX 5070", monitors: "Alienware 500Hz", maxHz: 500,
+        keyboard: "GravaStar Mercury V15 Pro", mouse: "Logitech G Pro X Superlight 2", headset: "Logitech G Pro",
+        prices: [["1h", 1, 50000], ["3h", 3, 120000], ["5h", 5, 200000], ["night", 8, 200000, "00:00–08:00"]] },
+    ],
+  },
+
+  // ---- Quick Cyber Arena (narx — sayt + Yandex, club vakili 2026-11-23; specs yo'q; kunduzgi paket faqat Du–Ju) ----
+  {
+    id: "quick-main", brandId: "quick", name: "", district: D.mirobod,
+    address: { uz: "Shahrisabz ko'chasi, 22", ru: "ул. Шахрисабз, 22" },
+    lat: 41.30034, lng: 69.276027, yandexUrl: "https://yandex.uz/maps/org/quick_cyber_arena/4093698844/",
+    updatedAt: "2026-12-01",
+    zones: [
+      { name: "Main", prices: [["1h", 1, 18000], ["daypack", 9, 50000, "Du–Ju, 09:00–18:00"]] },
+      { name: "VIP", prices: [["1h", 1, 20000], ["daypack", 9, 60000, "Du–Ju, 09:00–18:00"]] },
+      { name: "Pro", prices: [["1h", 1, 25000], ["daypack", 9, 75000, "Du–Ju, 09:00–18:00"]] },
+    ],
+  },
+
+  // ---- Ducky Gaming Club (specs ~8 hafta; soatbay narx yo'q, faqat tungi; jami 44 PC) ----
+  {
+    id: "ducky-main", brandId: "ducky", name: "", district: D.chilonzor,
+    address: { uz: "Arnasoy ko'chasi, 6/1", ru: "ул. Арнасай, 6/1" },
+    lat: 41.282311, lng: 69.230177, yandexUrl: "https://yandex.uz/maps/org/ducky_gaming/177292971158/",
+    hasBar: true, updatedAt: "2026-12-01",
+    zones: [
+      { name: "Main", cpu: "Intel Core i5-14400F", gpu: "RTX 2060 Super", monitors: "MSI MAG 25\" 320Hz", maxHz: 320,
+        prices: [["night", 8, 50000, "00:00–08:00"]] },
+      { name: "Pro 1", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5060 Ti", monitors: "Dell Alienware 25\" 500Hz", maxHz: 500,
+        prices: [["night", 8, 100000, "00:00–08:00"]] },
+      { name: "Pro 2", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5060 Ti", monitors: "HKC 25\" 420Hz", maxHz: 420,
+        prices: [["night", 8, 80000, "00:00–08:00"]] },
+      { name: "Duo", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5060 Ti", monitors: "HKC 25\" 420Hz", maxHz: 420 },
+      { name: "Solo", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5060 Ti", monitors: "HKC 25\" 420Hz", maxHz: 420 },
+    ],
+  },
+
+  // ---- Gamer Cybersport (2 filial; kunduzgi paket 09:00–18:00, tungi 00:00–09:00; har filialda 75 PC) ----
+  {
+    // Premium Zone: Alienware 360Hz va AOC Agon 390Hz — pastrog'i olingan.
+    id: "gamer-nukus", brandId: "gamer", name: "Nukus", district: D.mirobod,
+    address: { uz: "Nukus ko'chasi, 79A", ru: "ул. Нукус, 79А" },
+    lat: 41.287258, lng: 69.272532, yandexUrl: "https://yandex.uz/maps/org/gamer/85749478750/",
+    phone: "+998981217737", payments: ["cash", "card"], updatedAt: "2026-12-01",
+    zones: [
+      { name: "Pro Room", cpu: "Intel Core i5-12400F", gpu: "RTX 4070", monitors: "BenQ 240Hz", maxHz: 240,
+        keyboard: "Dark Project One", mouse: "HyperX Pulsefire Haste 2", headset: "HyperX Cloud 2",
+        prices: [["1h", 1, 25000], ["3h", 3, 58000], ["daypack", 9, 78000, "09:00–18:00"], ["night", 9, 88000, "00:00–09:00"]] },
+      { name: "Premium Zone", cpu: "AMD Ryzen 5 9600X", gpu: "RTX 5060", monitors: "Alienware 360Hz / AOC Agon 390Hz", maxHz: 360,
+        keyboard: "Keychron K1", mouse: "Logitech G Pro X Superlight 2", headset: "HyperX Cloud 3",
+        prices: [["1h", 1, 35000], ["3h", 3, 83000], ["daypack", 9, 98000, "09:00–18:00"], ["night", 9, 110000, "00:00–09:00"]] },
+    ],
+  },
+  {
+    // Specs vaqtincha Nukus filialidan (foydalanuvchi qarori 2026-12-02, admin bilan tasdiqlanadi): Main = Nukus Pro Room, Premium = Nukus Premium.
+    id: "gamer-minor", brandId: "gamer", name: "Minor", district: D.yunusobod,
+    address: { uz: "Osiyo ko'chasi, 21A", ru: "ул. Осиё, 21А" },
+    lat: 41.326938, lng: 69.292645, yandexUrl: "https://yandex.uz/maps/org/gamer/225426768436/",
+    phone: "+998331217737", updatedAt: "2026-12-01",
+    zones: [
+      { name: "Main Zone", cpu: "Intel Core i5-12400F", gpu: "RTX 4070", monitors: "BenQ 240Hz", maxHz: 240,
+        prices: [["1h", 1, 30000], ["3h", 3, 70000], ["5h", 5, 110000], ["daypack", 9, 95000, "09:00–18:00"], ["night", 9, 95000, "00:00–09:00"]] },
+      { name: "Premium Zone", cpu: "AMD Ryzen 5 9600X", gpu: "RTX 5060", monitors: "360Hz", maxHz: 360,
+        prices: [["1h", 1, 35000], ["3h", 3, 80000], ["5h", 5, 130000], ["daypack", 9, 120000, "09:00–18:00"], ["night", 9, 95000, "00:00–09:00"]] },
+    ],
+  },
+
+  // ---- Tokyo.PC (24/7 emas: Instagram 10:00–06:00, Yandex "03:00 gacha"; narx ~4 hafta; specs ~39 hafta) ----
+  {
+    // CPU: slaydda "i7-13400F" — bunday model yo'q, i5-13400F deb yozildi. Standart zonada GPU/monitor aralash (pastrog'i maxHz).
+    // "daypack" 10:00–17:00 — kunduzgi cheksiz tarif.
+    id: "tokyo-main", brandId: "tokyo", name: "", district: NO_DISTRICT,
+    address: { uz: "Oloy bozori ko'chasi, 23A", ru: "ул. Алайского базара, 23А" },
+    lat: 41.318242, lng: 69.286609, yandexUrl: "https://yandex.uz/maps/org/tokyo_pc/27131166736/",
+    is24_7: false, hours: "10:00–06:00",
+    payments: ["card"], hasBar: true, updatedAt: "2026-12-01",
+    zones: [
+      { name: "Standart", cpu: "Intel Core i5-13400F", gpu: "RTX 3070 Ti / RTX 3080 Ti", monitors: "BenQ 240Hz / MSI MAG 300Hz", maxHz: 240,
+        keyboard: "HyperX Origins Core", mouse: "Logitech G102 / HyperX Pulsefire Surge / HyperX Haste", headset: "HyperX Cloud II",
+        prices: [["1h", 1, 25000], ["daypack", 7, 55000, "10:00–17:00"], ["night", 8, 110000, "00:00–08:00"]] },
+      { name: "VIP", cpu: "Intel Core i5-13400F", gpu: "RTX 4070 Ti SUPER", monitors: "Alienware 25\" 360Hz", maxHz: 360,
+        keyboard: "VGN V87 Wireless", mouse: "ATK A9+", headset: "HyperX Cloud III",
+        prices: [["1h", 1, 40000], ["daypack", 7, 70000, "10:00–17:00"], ["night", 8, 150000, "00:00–08:00"]] },
+      { name: "VIP Pro", cpu: "Intel Core i5-13400F", gpu: "RTX 4070 Ti SUPER", monitors: "Alienware 25\" 360Hz", maxHz: 360,
+        keyboard: "VGN V87 Pro Diana", mouse: "Logitech G Pro", headset: "HyperX Cloud III",
+        prices: [["1h", 1, 50000], ["night", 8, 200000, "00:00–08:00"]] },
+      { name: "Stream", cpu: "Intel Core i5-13400F", gpu: "RTX 4070 Ti SUPER", monitors: "Alienware 27\" 360Hz", maxHz: 360,
+        keyboard: "Mercury X Wireless", mouse: "Mercury X Wireless", headset: "HyperX Cloud III",
+        prices: [["1h", 1, 90000], ["1h-day", 1, 60000, "10:00–17:00"], ["night", 8, 350000, "00:00–08:00"]] },
+    ],
+  },
+
+  // ---- Bushido Gaming (narx ~44, specs ~45 hafta; tungi 00:00–10:00; jami 80 PC; PS5 xonalar) ----
+  {
+    // Uy raqami: Yandex "Turkqo'rg'on o'tish yo'li 6", Instagram "Adham Rahmat ko'chasi 8" — tasdiqlash kerak.
+    id: "bushido-main", brandId: "bushido", name: "", district: NO_DISTRICT,
+    address: { uz: "Turkqo'rg'on o'tish yo'li, 6 (Malika yonida)", ru: "проезд Туркургон, 6 (рядом с «Малика»)" },
+    lat: 41.340709, lng: 69.268579, yandexUrl: "https://yandex.uz/maps/org/bushido_gaming/70552723889/",
+    hasBar: true, updatedAt: "2026-12-01",
+    zones: [
+      { name: "Main", cpu: "Intel Core i5-12400F", gpu: "RTX 4060", monitors: "MSI / AOC / Pixel 240Hz", maxHz: 240,
+        keyboard: "DarkProject", mouse: "HyperX Pulsefire", headset: "HyperX Cloud 3",
+        prices: [["1h", 1, 15000], ["3h", 3, 36000], ["5h", 5, 56000], ["night", 10, 50000, "00:00–10:00"]] },
+      { name: "VIP", cpu: "Intel Core i5-12400F", gpu: "RTX 4060", monitors: "Dell G2723H 240Hz", maxHz: 240,
+        keyboard: "DarkProject", mouse: "VGN Dragonfly", headset: "HyperX Cloud 3",
+        prices: [["1h", 1, 22000], ["3h", 3, 52000], ["5h", 5, 85000], ["night", 10, 70000, "00:00–10:00"]] },
+      { name: "Top", cpu: "Intel Core i7-12700", gpu: "RTX 4060", monitors: "Dell G2723H 240Hz", maxHz: 240,
+        keyboard: "DarkProject", mouse: "Logitech G Pro X Superlight", headset: "Logitech G Pro X",
+        prices: [["1h", 1, 25000], ["3h", 3, 60000], ["5h", 5, 95000], ["night", 10, 80000, "00:00–10:00"]] },
+      { name: "Pro", cpu: "Intel Core i7-12700", gpu: "RTX 4070", monitors: "Dell AW2523HF 360Hz", maxHz: 360,
+        keyboard: "DarkProject", mouse: "Logitech G Pro X Superlight 2", headset: "Logitech G Pro",
+        prices: [["1h", 1, 30000], ["3h", 3, 72000], ["5h", 5, 115000], ["night", 10, 100000, "00:00–10:00"]] },
+      ps("PS5", [["1h", 1, 30000]]),
+      ps("PS5 VIP", [["1h", 1, 70000]]),
+    ],
+  },
+
+  // ---- DOPA Gaming (narx ~5, specs ~6 hafta; "1h" — kechki 17:00–08:00 narxi, "1h-day"/"daypack" 08:00–17:00) ----
+  {
+    // Yandex manzili: Elbek ko'chasi, 30. Club o'zi: "Ko'shko'prik, 30 (Alfraganus SM)".
+    id: "dopa-main", brandId: "dopa", name: "", district: NO_DISTRICT,
+    address: { uz: "Ko'shko'prik ko'chasi, 30 (Alfraganus SM)", ru: "ул. Кушкуприк, 30 (ТЦ Alfraganus)" },
+    lat: 41.289426, lng: 69.295583, yandexUrl: "https://yandex.uz/maps/org/dopa_gaminig/19695614733/",
+    payments: ["cash", "card"], updatedAt: "2026-12-01",
+    zones: [
+      { name: "Main", cpu: "AMD Ryzen 5 7500F", gpu: "RTX 5060", monitors: "HKC 400Hz", maxHz: 400,
+        keyboard: "GravaStar Mercury K1 Lite", mouse: "Rapoo VT7 Max", headset: "Razer BlackShark V2 X",
+        prices: [["1h", 1, 22000], ["1h-day", 1, 10000, "08:00–17:00"], ["3h", 3, 50000], ["5h", 5, 75000], ["daypack", 9, 50000, "08:00–17:00"], ["night", 8, 70000, "00:00–08:00"]] },
+      { name: "Comfort", cpu: "AMD Ryzen 5 7500F", gpu: "RTX 5060", monitors: "HKC 400Hz", maxHz: 400,
+        keyboard: "GravaStar Mercury K1 Lite", mouse: "Logitech G Pro X Superlight", headset: "Logitech G Pro X",
+        prices: [["1h", 1, 26000], ["1h-day", 1, 12000, "08:00–17:00"], ["3h", 3, 60000], ["5h", 5, 90000], ["daypack", 9, 60000, "08:00–17:00"], ["night", 8, 85000, "00:00–08:00"]] },
+      { name: "VIP", cpu: "AMD Ryzen 7 7800X3D", gpu: "RTX 5070", monitors: "Alienware 500Hz", maxHz: 500,
+        keyboard: "GravaStar Mercury K1 / MCHOSE Mix 87", mouse: "Logitech G Pro X Superlight 2", headset: "Logitech G Pro X 2 Lightspeed",
+        prices: [["1h", 1, 32000], ["1h-day", 1, 20000, "08:00–17:00"], ["3h", 3, 80000], ["5h", 5, 135000], ["daypack", 9, 100000, "08:00–17:00"], ["night", 8, 100000, "00:00–08:00"]] },
+    ],
+  },
+
+  // ---- Sodda Gaming (narx ~41 hafta; CPU/GPU yo'q; tungi 00:00–08:00) ----
+  {
+    // Eski slayd/Yandex: 18:00–08:00 da Standart 14 000, Premium 18 000 — yangi slaydda ajratilmagan, kiritilmadi.
+    id: "sodda-main", brandId: "sodda", name: "", district: D.yunusobod,
+    address: { uz: "Yunusobod 18-mavze, 18/2", ru: "Юнусабад, 18-квартал, 18/2" },
+    lat: 41.368177, lng: 69.313294, yandexUrl: "https://yandex.uz/maps/org/sodda_gaming/183146344621/",
+    payments: ["cash"], updatedAt: "2026-12-01",
+    zones: [
+      { name: "Standart", monitors: "MSI 240–300Hz", maxHz: 240,
+        prices: [["1h", 1, 12000], ["3h", 3, 25000], ["5h", 5, 40000], ["night", 8, 30000, "00:00–08:00"]] },
+      { name: "Premium", monitors: "MSI 240–300Hz", maxHz: 240,
+        prices: [["1h", 1, 15000], ["3h", 3, 30000], ["5h", 5, 50000], ["night", 8, 40000, "00:00–08:00"]] },
+      { name: "VIP Hall",
+        prices: [["1h", 1, 25000], ["3h", 3, 65000], ["5h", 5, 100000], ["night", 8, 100000, "00:00–08:00"]] },
     ],
   },
 ];
