@@ -163,8 +163,7 @@ async function Analytics({ names }: { names: Record<string, string> }) {
       </h2>
       {mode === "none" && (
         <p className="mb-3 rounded-lg border border-amber-400/40 p-3 text-sm text-amber-300">
-          Statistika saqlanmayapti: Vercel&apos;da UPSTASH_REDIS_REST_URL va UPSTASH_REDIS_REST_TOKEN
-          qo&apos;shing (Storage → Upstash Redis).
+          Statistika saqlanmayapti: Vercel&apos;da Storage → Upstash Redis ni ulang (KV_REST_API_URL va KV_REST_API_TOKEN).
         </p>
       )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

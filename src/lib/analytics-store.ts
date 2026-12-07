@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 
 // Anonim hisoblagichlar: kuniga bitta "hash" (maydon → son) + noyob tashrif buyuruvchilar.
-// Prod: Upstash Redis (UPSTASH_REDIS_REST_URL/TOKEN). Dev: .data/analytics.json. Env yo'q prod'da — yozilmaydi.
+// Prod: Upstash Redis (KV_REST_API_URL/TOKEN yoki UPSTASH_REDIS_REST_URL/TOKEN). Dev: .data/analytics.json. Env yo'q prod'da — yozilmaydi.
 
 export interface DayStats {
   day: string; // YYYY-MM-DD
@@ -10,8 +10,9 @@ export interface DayStats {
   uv: number;
 }
 
-const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL;
-const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
+// Vercel Marketplace KV_REST_API_* nomi bilan qo'shadi; qo'lda ulansa UPSTASH_REDIS_REST_*
+const REDIS_URL = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
+const REDIS_TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 const TTL = 60 * 60 * 24 * 100;
 const FILE = path.join(process.cwd(), ".data", "analytics.json");
 
