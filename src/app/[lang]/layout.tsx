@@ -4,6 +4,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ALLOW_INDEX, THEME_BG } from "@/config";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { Suspense } from "react";
+import Track from "@/components/analytics/Track";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -52,7 +55,13 @@ export default async function RootLayout({
       lang={lang}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Suspense fallback={null}>
+          <Track />
+        </Suspense>
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -179,6 +179,8 @@ async function ClubContent({ params }: { params: PageProps<"/[lang]/club/[id]">[
         <p className="text-center text-sm">
           <a
             href={FEEDBACK_TELEGRAM}
+            data-track="feedback"
+            data-track-label={branch.id}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center text-muted underline underline-offset-4"
@@ -191,6 +193,7 @@ async function ClubContent({ params }: { params: PageProps<"/[lang]/club/[id]">[
       <BottomActions
         dict={c}
         googleLabel={dict.branch.googleMaps}
+        clubId={branch.id}
         links={{
           tel: telHref(contacts.phone),
           telegram: telegramUrl(contacts.telegram),

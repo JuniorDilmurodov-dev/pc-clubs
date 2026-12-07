@@ -9,6 +9,7 @@ import {
 } from "@/lib/filters";
 import type { TravelDict } from "@/lib/directions";
 import { fmt } from "@/lib/i18n-format";
+import { track } from "@/lib/track";
 import { readHomeSession, writeHomeSession } from "@/lib/session-state";
 import type { Locale } from "@/i18n/config";
 import BranchList from "./BranchList";
@@ -106,12 +107,22 @@ export default function HomeView({
     if (href !== window.location.href) window.history.replaceState(window.history.state, "", href);
   }, [restored, active, sortChoice, view]);
 
-  const toggle = (k: FilterKey) =>
+  const toggle = (k: FilterKey) => {
+    if (!active.has(k)) track("filter", k);
     setActive((prev) => {
       const next = new Set(prev);
       if (next.has(k)) next.delete(k); else next.add(k);
       return next;
     });
+  };
+
+  // Qidiruv so'zi: yozish to'xtagach (1.5s) bitta hodisa
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) return;
+    const t = setTimeout(() => track("search", q), 1500);
+    return () => clearTimeout(t);
+  }, [query]);
 
   // Joylashuv bo'lmasa "Yaqin" o'chirilgan va saralash "Arzon"; bor bo'lsa default "Yaqin"
   const sort: SortKey = user ? (sortChoice ?? "near") : "price";
@@ -142,6 +153,7 @@ export default function HomeView({
       listScroll.current = window.scrollY; // ro'yxatga qaytganda joyida qolsin
       setMapOpened(true);
     }
+    track("view", v);
     setView(v);
   };
   useLayoutEffect(() => {
@@ -178,6 +190,7 @@ export default function HomeView({
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setLocating(false);
+        track("geo", "granted");
         setLocateMsg(null);
         setUser({ lat: pos.coords.latitude, lng: pos.coords.longitude });
         setLocateKey((k) => k + 1);
@@ -185,6 +198,7 @@ export default function HomeView({
       },
       (err) => {
         setLocating(false);
+        track("geo", err.code === err.PERMISSION_DENIED ? "denied" : "error");
         showLocateMsg(err.code === err.PERMISSION_DENIED ? dict.locationDenied : dict.locationError, from);
       },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 60_000 },
@@ -200,7 +214,7 @@ export default function HomeView({
         <p className="text-sm font-semibold text-muted">{count}</p>
         <SortToggle
           dict={dict} value={sort} nearAvailable={user !== null} locating={locating}
-          onChange={setSortChoice} onRequestNear={() => locate("sort")}
+          onChange={(k) => { track("sort", k); setSortChoice(k); }} onRequestNear={() => locate("sort")}
         />
       </div>
       <div role="status" aria-live="polite">

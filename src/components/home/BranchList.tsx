@@ -11,6 +11,7 @@ function OwnerBlock({ dict }: { dict: HomeDict }) {
       {dict.ownerPrompt}{" "}
       <a
         href={FEEDBACK_TELEGRAM}
+        data-track="owner"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
